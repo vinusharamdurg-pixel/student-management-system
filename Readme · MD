@@ -1,0 +1,67 @@
+# Student Management System (Web Version)
+
+A web-based Student Management System built with **Python (Flask)**, **SQLite**,
+and **HTML/CSS**. Same CRUD functionality as the console version, now with a
+real browser interface you click and type into.
+
+## Features
+- Add, view, search, edit, and delete students through web pages
+- Clean, distinctive "student register" themed design (no generic templates)
+- Form validation with clear success/error messages
+- Fully responsive (works on mobile browsers too)
+
+## Technologies Used
+- Python 3 + Flask (web framework)
+- SQLite (database)
+- HTML, CSS (Jinja2 templating, no JavaScript framework needed)
+
+## Project Structure
+```
+student_management_web/
+├── app.py                    # Flask routes (the "controller")
+├── db.py                     # Database logic (same as console version)
+├── templates/
+│   ├── base.html              # Shared layout/header
+│   ├── index.html              # Student list + search
+│   ├── add_student.html        # Add form
+│   └── edit_student.html       # Edit form
+├── static/
+│   └── style.css               # All styling
+└── README.md
+```
+
+## Setup Instructions
+
+1. **Install Flask:**
+   ```
+   pip install flask
+   ```
+
+2. **Run the app:**
+   ```
+   python app.py
+   ```
+
+3. **Open your browser** and go to:
+   ```
+   http://127.0.0.1:5000
+   ```
+
+4. That's it — add, search, edit, and delete students right from the page.
+   The database file (`student_management.db`) is created automatically.
+
+## How it works (for interviews)
+- `app.py` defines **routes** — URLs like `/`, `/add`, `/edit/<id>` — each
+  connected to a Python function that runs when that page is visited.
+- Each route calls functions from `db.py` (same CRUD logic as before) and
+  passes the result to an HTML template using Flask's `render_template`.
+- Forms submit data back to Flask using HTTP POST, which `db.py` then
+  validates and saves to SQLite.
+- This is the standard **MVC-like pattern** used in most real web apps:
+  routes (controller) → database logic (model) → templates (view).
+
+## Possible Extensions
+- Add user login/authentication
+- Deploy it live (e.g. on Render or PythonAnywhere) so it has a real URL
+- Add pagination for large student lists
+- Add Selenium tests that click through the actual web pages
