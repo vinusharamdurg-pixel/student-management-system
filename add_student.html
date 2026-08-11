@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Add Student{% endblock %}
+
+{% block content %}
+  <a class="back-link" href="{{ url_for('index') }}">&larr; Back to register</a>
+
+  <div class="form-card">
+    <h1>New Entry</h1>
+    <div class="form-sub">ADD STUDENT TO REGISTER</div>
+
+    <form method="post">
+      <div class="field">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" value="{{ form.name or '' }}" required>
+      </div>
+      <div class="field">
+        <label for="roll_number">Roll Number</label>
+        <input type="text" id="roll_number" name="roll_number" value="{{ form.roll_number or '' }}" required>
+      </div>
+      <div class="field">
+        <label for="course">Course</label>
+        <input type="text" id="course" name="course" list="course-options" value="{{ form.course or '' }}" required autocomplete="off">
+        <datalist id="course-options">
+          <option value="BCA">
+          <option value="BBA">
+          <option value="BCom">
+          <option value="BSc">
+          <option value="BA">
+          <option value="MCA">
+          <option value="MBA">
+          <option value="BTech">
+        </datalist>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{{ form.email or '' }}" required>
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" value="{{ form.phone or '' }}"
+               inputmode="numeric" pattern="[0-9]{10}" maxlength="10"
+               title="Phone number must be exactly 10 digits"
+               oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save Student</button>
+        <a href="{{ url_for('index') }}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

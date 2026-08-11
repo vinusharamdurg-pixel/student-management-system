@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Student Register{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header id="page-header">
+    <div class="wrap">
+      <div class="brand"><span class="index-mark">{{ institute_name }}</span>Student Register</div>
+      <div class="brand-sub">RECORDS &middot; ENROLLMENT &middot; ADMISSIONS</div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+        {% if messages|selectattr("0", "equalto", "success")|list %}
+          <script>
+            document.getElementById('page-header').classList.add('line-complete');
+          </script>
+        {% endif %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+
+  <footer>Student Management System</footer>
+</body>
+</html>
